@@ -1,0 +1,186 @@
+.headingBlock {
+  margin-bottom: 30px;
+}
+
+.headingBlock h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.portfolioGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.projectCard {
+  border-radius: 15px;
+  overflow: hidden;
+  height: 260px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+
+/* Cyber Scanner Animations */
+@keyframes cyberScan {
+  0% { top: -10%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+.cyberScanner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--skin-color);
+  box-shadow: 0 0 15px var(--skin-color), 0 0 30px var(--skin-color);
+  animation: cyberScan 4s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+.techGrid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: gridDrift 6s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.imgWrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.projectImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+  mix-blend-mode: luminosity;
+  opacity: 0.4;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px;
+  background: linear-gradient(to top, rgba(2,2,8, 0.95) 0%, rgba(2,2,8, 0.6) 60%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  z-index: 10;
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.overlayContent {
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* Hover Effects */
+.projectCard:hover .projectImg {
+  transform: scale(1.1);
+  mix-blend-mode: normal;
+  opacity: 0.8;
+}
+
+.projectCard:hover .overlay {
+  background: linear-gradient(to top, rgba(2,2,8, 0.98) 0%, rgba(2,2,8, 0.8) 80%, transparent 100%);
+}
+
+.projTitle {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.projDesc {
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tagPill {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.links {
+  display: flex;
+  gap: 12px;
+}
+
+.linkIcon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--skin-color);
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px var(--skin-glow);
+}
+
+.linkIcon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px var(--skin-glow);
+  opacity: 0.95;
+}
+
+@media (max-width: 991px) {
+  .portfolioGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolioGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .projectCard {
+    height: 280px;
+  }
+}
