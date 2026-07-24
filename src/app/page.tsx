@@ -28,7 +28,7 @@ export default function Home() {
   useEffect(() => {
     // Sync React state with the global UI store
     const unsubscribe = uiStore.subscribe(setActiveSection);
-    return () => unsubscribe();
+    return unsubscribe;
   }, []);
 
   const handlePreloaderComplete = () => {
@@ -54,7 +54,7 @@ export default function Home() {
           
           {/* Top-left Static Info Overlay (Vinnie Bhanu Style) */}
           <div style={{ 
-            position: 'absolute', top: '2rem', left: '2rem', color: '#fff', pointerEvents: 'none', fontFamily: 'monospace', zIndex: 100,
+            position: 'absolute', top: '2rem', left: '2rem', color: '#fff', fontFamily: 'monospace', zIndex: 100,
             opacity: activeSection === 'home' ? 1 : 0,
             transition: 'opacity 0.5s ease',
             pointerEvents: activeSection === 'home' ? 'auto' : 'none'
@@ -123,7 +123,7 @@ export default function Home() {
                   }}
                 >
                   {/* Header matching the Torus Title */}
-                  <div style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '10px', marginBottom: '15px', flexShrink: 0 }}>
+                  <div style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '10px', marginBottom: '15px', flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <h3 style={{ 
                       color: 
                         activeSection === 'about' ? '#00ff9d' :
@@ -146,6 +146,23 @@ export default function Home() {
                        activeSection === 'achievements' ? 'THE TROPHY ROOM (ACHIEVEMENTS)' :
                        'COMMUNICATIONS (CONTACT)'}
                     </h3>
+                    <button 
+                      onClick={() => {
+                        uiStore.triggerTeleport();
+                        uiStore.set('home');
+                      }}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: '#fff',
+                        fontSize: '1.2rem',
+                        cursor: 'pointer',
+                        padding: '0 5px',
+                        pointerEvents: 'auto'
+                      }}
+                    >
+                      ✕
+                    </button>
                   </div>
 
                   {/* Content Wrapper */}

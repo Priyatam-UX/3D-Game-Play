@@ -173,6 +173,13 @@ export default function Player() {
   useFrame((state) => {
     if (!bodyRef.current) return;
 
+    if (uiStore.getTeleportFlag()) {
+      bodyRef.current.setTranslation({ x: 0, y: 5, z: 0 }, true);
+      bodyRef.current.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      uiStore.clearTeleport();
+      return; // Skip the rest of the frame so we don't instantly move back
+    }
+
     const forward = keys.forward || mobileInputs.forward;
     const backward = keys.backward || mobileInputs.backward;
     const left = keys.left || mobileInputs.left;
@@ -189,8 +196,9 @@ export default function Player() {
 
     // Dynamic FOV for Speed Warp effect
     const targetFov = isSprinting ? 90 : 75;
-    camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 0.05);
-    camera.updateProjectionMatrix();
+    const perspectiveCamera = camera as THREE.PerspectiveCamera;
+    perspectiveCamera.fov = THREE.MathUtils.lerp(perspectiveCamera.fov, targetFov, 0.05);
+    perspectiveCamera.updateProjectionMatrix();
 
     // Buttery smooth camera follow using Lerp
     const targetCameraPos = new THREE.Vector3(translation.x, translation.y + 2.5, translation.z + 8);
@@ -211,7 +219,7 @@ export default function Player() {
     if (jump) {
       const ray = new rapier.Ray(translation, { x: 0, y: -1, z: 0 });
       const hit = world.castRay(ray, 1.5, true);
-      if (hit && hit.toi < 1.2 && Math.abs(velocity.y) < 0.1) {
+      if (hit && (hit as any).toi < 1.2 && Math.abs(velocity.y) < 0.1) {
         bodyRef.current.setLinvel({ x: velocity.x, y: JUMP_FORCE, z: velocity.z }, true);
       }
     }

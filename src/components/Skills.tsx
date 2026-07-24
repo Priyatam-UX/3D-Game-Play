@@ -36,8 +36,8 @@ export default function Skills() {
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, x: -20 },
+  const itemVariants: any = {
+    hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, x: 0 },
   };
 

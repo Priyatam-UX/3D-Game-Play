@@ -57,14 +57,14 @@ export default function Hero({ onNavigate, skinColor }: HeroProps) {
     },
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 32 },
+  const itemVariants: any = {
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: { type: 'spring', damping: 22, stiffness: 110 },
     },
-  } as const;
+  };
 
   return (
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>

@@ -90,14 +90,14 @@ export default function Portfolio() {
     },
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
+  const itemVariants: any = {
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: { type: 'spring', damping: 20, stiffness: 100 },
     },
-  } as const;
+  };
 
   return (
     <div ref={containerRef} style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', position: 'relative' }}>
