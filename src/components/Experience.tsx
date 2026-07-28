@@ -18,7 +18,7 @@ const experience = [
     desc: 'Delivered enterprise-scale ServiceNow solutions across ITSM and integrations using JavaScript and Glide APIs. Integrated ServiceNow with enterprise platforms (Azure AD, external systems) using REST/SOAP APIs. Led development of complex Service Catalog solutions and workflow automations, reducing manual effort by 40%.',
   },
   {
-    date: 'May 2021 - Present',
+    date: 'May 2021 - April 2025',
     title: 'Software Engineer',
     company: 'InMorphis',
     desc: 'Developing integrations with 3rd party tools and ServiceNow using scripted & OOB RestAPI/SOAP Web services. Customize business processes through Business Rules, Client Scripts, ACLs, UI Policies, Portal, and UI Pages. Working with HTML5, JavaScript, CSS, Angular, and AJAX.',
